@@ -1,0 +1,27 @@
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'node:url';
+
+dotenv.config({ path: fileURLToPath(new URL('../../.env', import.meta.url)) });
+
+const required = ['DB_HOST', 'DB_NAME', 'DB_USER', 'JWT_SECRET'];
+for (const name of required) {
+  if (!process.env[name]) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+}
+
+export const config = {
+  port: Number(process.env.PORT || 3000),
+  nodeEnv: process.env.NODE_ENV || 'development',
+  jwtSecret: process.env.JWT_SECRET,
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
+  corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5500',
+  uploadDir: process.env.UPLOAD_DIR || 'uploads',
+  database: {
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 3306),
+    database: process.env.DB_NAME,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD || ''
+  }
+};
